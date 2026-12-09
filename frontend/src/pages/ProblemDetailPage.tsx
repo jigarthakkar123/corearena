@@ -147,9 +147,9 @@ export function ProblemDetailPage() {
   const currentLangInfo = languages.find((l) => l.id === language);
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] flex flex-col lg:flex-row lg:overflow-hidden">
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] flex flex-col lg:flex-row lg:overflow-hidden overflow-x-hidden">
       {/* Left Pane */}
-      <div className="w-full lg:w-[46%] border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col bg-[var(--bg)] lg:overflow-hidden">
+      <div className="w-full lg:w-[44%] min-w-0 border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col bg-[var(--bg)] lg:overflow-hidden">
         <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--border)] bg-[var(--surface)]">
           <div className="flex gap-1.5">
             <button
@@ -309,7 +309,7 @@ export function ProblemDetailPage() {
       </div>
 
       {/* Right Pane: Code Editor + Output Console */}
-      <div className="flex-1 flex flex-col bg-[var(--bg)] overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col bg-[var(--bg)] overflow-hidden">
         <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--border)] bg-[var(--surface)]">
           <div className="flex items-center gap-3">
             <select
@@ -362,7 +362,7 @@ export function ProblemDetailPage() {
           </div>
         </div>
 
-        <div className="flex-1 min-h-[380px]">
+        <div className="flex-1 min-h-[260px] lg:min-h-0">
           <Editor
             height="100%"
             theme={monacoTheme}
@@ -372,6 +372,7 @@ export function ProblemDetailPage() {
             options={{
               fontSize: 13,
               fontFamily: "'JetBrains Mono', monospace",
+              wordWrap: 'on',
               minimap: { enabled: false },
               scrollBeyondLastLine: false,
               automaticLayout: true,
@@ -381,7 +382,7 @@ export function ProblemDetailPage() {
         </div>
 
         {(errorMsg || sampleOutcome || activeSubmission) && (
-          <div className="h-64 border-t border-[var(--border)] bg-[var(--surface)] overflow-y-auto p-4 space-y-3">
+          <div className="max-h-[45%] lg:max-h-[44%] border-t border-[var(--border)] bg-[var(--surface)] overflow-y-auto overflow-x-hidden p-3.5 space-y-2.5">
             {errorMsg && (
               <div className="p-3 rounded-[var(--radius)] bg-[var(--danger-soft)] border border-[var(--danger)]/40 text-[var(--danger)] text-xs font-medium">
                 {errorMsg}
@@ -413,12 +414,12 @@ export function ProblemDetailPage() {
                     </pre>
                   )}
                   {report && report.categories && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {report.categories.map((cat) => (
-                        <div key={cat.name} className="p-2.5 rounded-[var(--radius)] bg-[var(--bg)] border border-[var(--border)] text-xs space-y-1.5">
-                          <div className="flex items-center justify-between font-bold">
-                            <span className="text-[var(--text)]">{cat.name}</span>
-                            <span className="text-[var(--accent)]">{cat.score}/{cat.max}</span>
+                        <div key={cat.name} className="min-w-0 p-2.5 rounded-[var(--radius)] bg-[var(--bg)] border border-[var(--border)] text-xs space-y-1">
+                          <div className="flex items-center justify-between gap-2 font-bold">
+                            <span className="text-[var(--text)] truncate">{cat.name}</span>
+                            <span className="text-[var(--accent)] shrink-0">{cat.score}/{cat.max}</span>
                           </div>
                           <div className="w-full h-1.5 bg-[var(--surface-alt)] overflow-hidden">
                             <div
@@ -426,7 +427,7 @@ export function ProblemDetailPage() {
                               style={{ width: `${Math.round((cat.score / cat.max) * 100)}%` }}
                             />
                           </div>
-                          <p className="text-[var(--muted)] leading-snug">{cat.feedback}</p>
+                          <p className="text-[var(--muted)] leading-snug break-words">{cat.feedback}</p>
                         </div>
                       ))}
                     </div>
