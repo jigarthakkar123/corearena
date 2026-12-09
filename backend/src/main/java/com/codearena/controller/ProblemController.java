@@ -46,8 +46,15 @@ public class ProblemController {
             Authentication authentication) {
 
         Set<Long> solvedIds = resolveSolvedIds(authentication);
-        String q = (search == null || search.isBlank()) ? null : search.trim();
-        return problemRepository.searchProblems(difficulty, q).stream()
+        List<Problem> base = (difficulty != null)
+                ? problemRepository.findByDifficultyOrderByIdAsc(difficulty)
+                : problemRepository.findAllByOrderByIdAsc();
+
+        String q = (search == null) ? "" : search.trim().toLowerCase();
+        return base.stream()
+                .filter(p -> q.isEmpty()
+                        || p.getTitle().toLowerCase().contains(q)
+                        || (p.getTags() != null && p.getTags().toLowerCase().contains(q)))
                 .map(p -> new ProblemListItem(
                         p.getId(),
                         p.getTitle(),

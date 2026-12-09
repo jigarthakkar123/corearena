@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/actuator/health", "/h2-console/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/actuator/health", "/h2-console/**", "/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/submissions/run").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/problems/**", "/api/contests/**", "/api/leaderboard/**", "/api/languages/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
