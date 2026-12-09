@@ -1,0 +1,34 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: codearena-backend
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:codearena}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+codearena:
+  jwt:
+    secret: ${JWT_SECRET:CodeArenaSuperSecretKeyForJwtSigning2026MustBeAtLeast256BitsLong!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  judge:
+    mode: ${JUDGE_MODE:local} # 'local' or 'docker'
+    docker-image: ${JUDGE_DOCKER_IMAGE:codearena-judge:latest}
+    max-output-bytes: 65536
+    default-time-limit-ms: 2000
+    default-memory-limit-mb: 256
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:*,http://127.0.0.1:*,https://*.netlify.app}
