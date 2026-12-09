@@ -69,7 +69,7 @@ public class JudgeEngine {
                         wrapForMode(compileCmd, workDir, memoryLimitMb),
                         workDir,
                         "",
-                        15000
+                        30000
                 );
                 if (compileResult.timedOut() || compileResult.exitCode() != 0) {
                     String msg = compileResult.timedOut() ? "Compilation timed out." : compileResult.combinedOutput();

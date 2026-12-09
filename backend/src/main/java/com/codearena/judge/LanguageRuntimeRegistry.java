@@ -18,7 +18,15 @@ public class LanguageRuntimeRegistry {
     private final Map<Language, Boolean> availabilityCache = new EnumMap<>(Language.class);
 
     public boolean isAvailable(Language language) {
-        return availabilityCache.computeIfAbsent(language, this::probeRuntime);
+        Boolean cached = availabilityCache.get(language);
+        if (Boolean.TRUE.equals(cached)) {
+            return true;
+        }
+        boolean available = probeRuntime(language);
+        if (available) {
+            availabilityCache.put(language, true);
+        }
+        return available;
     }
 
     public void refreshAvailability() {
@@ -96,8 +104,11 @@ public class LanguageRuntimeRegistry {
 
     private boolean canExecute(String... cmd) {
         try {
-            Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
-            boolean finished = p.waitFor(3, TimeUnit.SECONDS);
+            Process p = new ProcessBuilder(cmd)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
+                    .start();
+            boolean finished = p.waitFor(10, TimeUnit.SECONDS);
             if (!finished) {
                 p.destroyForcibly();
                 return false;
