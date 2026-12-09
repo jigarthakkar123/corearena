@@ -30,7 +30,7 @@ public class Submission {
     @Column(nullable = false, length = 20)
     private Language language;
 
-    @Column(name = "source_code", nullable = false, columnDefinition = "MEDIUMTEXT")
+    @Column(name = "source_code", nullable = false, columnDefinition = "TEXT")
     private String sourceCode;
 
     @Enumerated(EnumType.STRING)
